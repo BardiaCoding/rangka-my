@@ -41,95 +41,101 @@ export default function TelemetryBar({
   const satietyColor = satietyScore >= 70 ? '#E84A27' : satietyScore >= 40 ? '#B8E62E' : '#8C8E84';
 
   return (
-    <section className="border border-hairline bg-stone">
+    <section className="border border-hairline bg-surface">
       <div className="flex items-center justify-between border-b border-hairline px-4 py-2">
-        <h2 className="font-mono text-[10px] uppercase tracking-widest text-olive">DAILY TELEMETRY COMMAND BAR</h2>
-        {deficit && <span className="stamp text-vermilion">DEFICIT ALERT</span>}
-        {!deficit && kcalPct >= 100 && <span className="stamp text-chartreuse">SURPLUS</span>}
+        <h2 className="section-label text-olive">Today’s Numbers</h2>
+        {deficit && <span className="stamp text-vermilion">Deficit Alert</span>}
+        {!deficit && kcalPct >= 100 && <span className="stamp text-chartreuse">Surplus</span>}
       </div>
 
       <div className="grid gap-px bg-hairline sm:grid-cols-3">
         {/* Kcal */}
-        <div className="bg-stone p-4">
+        <div className="bg-surface p-4">
           <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-olive">
-              <Flame className="h-3.5 w-3.5 text-vermilion" /> Kcal
+            <span className="flex items-center gap-1.5 text-sm font-medium text-bone">
+              <Flame className="h-4 w-4 text-vermilion" /> Calories eaten
             </span>
             <span className="font-mono text-xs tabular-nums text-bone">
               {consumedKcal.toLocaleString()} <span className="text-olive">/ {macros.targetKcal.toLocaleString()}</span>
             </span>
           </div>
           <SegmentedBar pct={kcalPct} color={deficit ? '#E84A27' : '#B8E62E'} />
-          <p className="mt-2 font-mono text-[10px] tabular-nums text-olive">
-            {kcalRemaining > 0 ? `${kcalRemaining.toLocaleString()} KCAL REMAINING` : 'TARGET HIT'}
+          <p className="mt-2 text-xs text-olive">
+            <span className="font-mono tabular-nums">{kcalRemaining.toLocaleString()}</span> kcal still to eat today
           </p>
         </div>
 
         {/* Protein */}
-        <div className="bg-stone p-4">
+        <div className="bg-surface p-4">
           <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-olive">
-              <Beef className="h-3.5 w-3.5 text-chartreuse" /> Protein
+            <span className="flex items-center gap-1.5 text-sm font-medium text-bone">
+              <Beef className="h-4 w-4 text-chartreuse" /> Protein
             </span>
             <span className="font-mono text-xs tabular-nums text-bone">
               {consumedProtein} <span className="text-olive">/ {macros.proteinG}g</span>
             </span>
           </div>
           <SegmentedBar pct={proteinPct} color="#B8E62E" />
-          <p className="mt-2 font-mono text-[10px] tabular-nums text-olive">
-            {proteinRemaining > 0 ? `${proteinRemaining}G REMAINING` : 'TARGET HIT'}
+          <p className="mt-2 text-xs text-olive">
+            <span className="font-mono tabular-nums">{proteinRemaining}</span>g still to eat
           </p>
         </div>
 
         {/* Water */}
-        <div className="bg-stone p-4">
+        <div className="bg-surface p-4">
           <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-olive">
-              <Droplets className="h-3.5 w-3.5 text-blueprint" /> Water
+            <span className="flex items-center gap-1.5 text-sm font-medium text-bone">
+              <Droplets className="h-4 w-4 text-blueprint" /> Water
             </span>
             <span className="font-mono text-xs tabular-nums text-bone">
               {waterConsumedMl.toLocaleString()} <span className="text-olive">/ {hydration.totalWaterTargetMl.toLocaleString()}ml</span>
             </span>
           </div>
           <SegmentedBar pct={waterPct} color="#3B82F6" />
-          <p className="mt-2 font-mono text-[10px] tabular-nums text-olive">
-            {hydration.climateBonusMl > 0
-              ? `BASE ${hydration.baseWaterMl}ML + CLIMATE BONUS ${hydration.climateBonusMl}ML`
-              : 'BASE TARGET'}
-            {waterRemaining > 0 ? ` · ${waterRemaining.toLocaleString()}ML LEFT` : ' · TARGET HIT'}
+          <p className="mt-2 text-xs text-olive">
+            {hydration.climateBonusMl > 0 && (
+              <>
+                Includes a climate bonus of <span className="font-mono tabular-nums">{hydration.climateBonusMl}</span> ml
+                {' · '}
+              </>
+            )}
+            <span className="font-mono tabular-nums">{waterRemaining.toLocaleString()}</span> ml left
           </p>
         </div>
       </div>
 
       <div className="grid gap-px border-t border-hairline bg-hairline sm:grid-cols-2">
-        {/* Satiety gauge */}
-        <div className="flex items-center gap-4 bg-stone px-4 py-3">
+        {/* Fullness meter */}
+        <div className="flex items-center gap-4 bg-surface px-4 py-3">
           <Gauge className={`h-5 w-5 shrink-0 ${satietyScore >= 70 ? 'text-vermilion' : 'text-olive'}`} />
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-olive">Stomach Satiety Load</span>
+              <span className="text-sm font-medium text-bone">Fullness Meter</span>
               <span className="font-mono text-xs tabular-nums text-bone">{satietyScore}/100</span>
             </div>
+            <p className="text-xs text-olive">How full your stomach feels</p>
             <div className="mt-1.5">
               <SegmentedBar pct={satietyScore} color={satietyColor} segments={16} />
             </div>
           </div>
-          {satietyScore >= 70 && <span className="stamp shrink-0 text-vermilion">RESCUE MODE</span>}
+          {satietyScore >= 70 && <span className="stamp shrink-0 text-vermilion">Rescue Mode</span>}
         </div>
 
-        {/* Pre-meal buffer */}
-        <div className="flex items-center gap-4 bg-stone px-4 py-3">
+        {/* Before-meal water rule */}
+        <div className="flex items-center gap-4 bg-surface px-4 py-3">
           <Clock
             className={`h-5 w-5 shrink-0 ${hydration.status === 'PRE_MEAL_BUFFER' ? 'text-vermilion' : 'text-blueprint'}`}
           />
           <div className="min-w-0 flex-1">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-olive">
-              {hydration.status === 'PRE_MEAL_BUFFER' ? 'PRE-MEAL SIP BUFFER' : 'OPEN HYDRATION WINDOW'}
-            </span>
-            <p className="mt-0.5 truncate font-mono text-xs text-bone">{hydration.message}</p>
+            <span className="text-sm font-medium text-bone">Before-Meal Water Rule</span>
+            <p className="text-xs leading-relaxed text-olive">
+              {hydration.status === 'PRE_MEAL_BUFFER'
+                ? "Don't fill up on water right before eating — sip at most 150 ml until your meal."
+                : 'No meal coming up soon — drink freely.'}
+            </p>
           </div>
           {hydration.status === 'PRE_MEAL_BUFFER' && (
-            <span className="stamp shrink-0 text-vermilion">150ML CAP</span>
+            <span className="stamp shrink-0 text-vermilion">150ml Cap</span>
           )}
         </div>
       </div>

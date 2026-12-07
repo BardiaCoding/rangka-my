@@ -55,7 +55,7 @@ const FIELD_CLASS =
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-olive">{label}</span>
+      <span className="mb-1 block text-xs text-olive">{label}</span>
       {children}
     </label>
   );
@@ -83,7 +83,7 @@ function CustomizeDrawer({ open, draft, onChange, onClose }: DrawerProps) {
       <button aria-label="Close drawer" onClick={onClose} className="absolute inset-0 bg-black/70" />
       <aside className="relative flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-hairline bg-stone p-5">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold tracking-tight text-bone">CUSTOMIZE MY PHYSIQUE</h2>
+          <h2 className="font-display text-lg font-bold tracking-tight text-bone">Set your stats &amp; goals</h2>
           <button onClick={onClose} aria-label="Close" className="p-1 text-olive hover:text-bone">
             <ChevronDown className="h-5 w-5" />
           </button>
@@ -170,7 +170,7 @@ function CustomizeDrawer({ open, draft, onChange, onClose }: DrawerProps) {
           </Field>
 
           <div>
-            <span className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-olive">Physique Priorities</span>
+            <span className="mb-1 block text-xs text-olive">Physique priorities</span>
             <div className="flex flex-wrap gap-2">
               {PRIORITY_OPTIONS.map((o) => {
                 const active = draft.physiquePriorities.includes(o.value);
@@ -190,7 +190,7 @@ function CustomizeDrawer({ open, draft, onChange, onClose }: DrawerProps) {
 
         <button
           onClick={onClose}
-          className="mt-6 w-full border border-chartreuse bg-chartreuse py-3 font-mono text-xs uppercase tracking-widest text-charcoal hover:opacity-90"
+          className="mt-6 w-full border border-chartreuse bg-chartreuse py-3 text-sm font-semibold text-charcoal hover:opacity-90"
         >
           Apply & Close
         </button>
@@ -221,7 +221,7 @@ export default function ProfileHeader({ profile, onChange }: Props) {
     <header className="border border-hairline bg-stone">
       <div className="flex items-start justify-between gap-3 p-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-olive">OPERATOR PROFILE</p>
+          <p className="section-label text-olive">Your Profile · Step 1</p>
           <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-bone">
             {profile.name.toUpperCase()} <span className="text-olive">//</span>{' '}
             <span className="font-mono tabular-nums text-chartreuse">
@@ -236,9 +236,9 @@ export default function ProfileHeader({ profile, onChange }: Props) {
         </div>
         <button
           onClick={openDrawer}
-          className="no-print shrink-0 border border-hairline bg-charcoal px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-chartreuse hover:border-chartreuse"
+          className="no-print shrink-0 border border-chartreuse bg-chartreuse px-3 py-2 text-xs font-semibold text-charcoal hover:opacity-90"
         >
-          Customize My Physique
+          Set my stats & goals
         </button>
       </div>
 
@@ -250,17 +250,19 @@ export default function ProfileHeader({ profile, onChange }: Props) {
           { icon: <Utensils className="h-3.5 w-3.5" />, term: 'Diet', val: profile.dietaryPref },
         ].map((m) => (
           <div key={m.term} className="bg-stone px-3 py-2">
-            <dt className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-olive">
+            <dt className="flex items-center gap-1.5 text-[11px] font-medium text-olive">
               {m.icon} {m.term}
             </dt>
-            <dd className="mt-0.5 truncate font-mono text-xs text-bone">{m.val}</dd>
+            <dd className="mt-0.5 truncate text-sm text-bone">{m.val}</dd>
           </div>
         ))}
       </dl>
 
       <div className="flex items-center justify-between border-t border-hairline px-4 py-2">
-        <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-olive">
-          <Target className="h-3.5 w-3.5" /> Target {profile.targetWeightKg}kg · Next meal {profile.nextMealTime}
+        <span className="flex items-center gap-1.5 text-xs text-olive">
+          <Target className="h-3.5 w-3.5" /> Goal weight{' '}
+          <span className="font-mono tabular-nums">{profile.targetWeightKg}kg</span> · next meal{' '}
+          <span className="font-mono tabular-nums">{profile.nextMealTime}</span>
         </span>
         {!isAlex && (
           <button
