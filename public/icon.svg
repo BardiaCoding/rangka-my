@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- RANGKA // MY app icon: skeleton-frame "R" on matte charcoal -->
+  <rect width="1024" height="1024" rx="0" fill="#111210"/>
+  <rect x="64" y="64" width="896" height="896" fill="#181915" stroke="#2C2E29" stroke-width="4"/>
+
+  <!-- registration crosshair ticks (field-manual marks) -->
+  <g stroke="#8C8E84" stroke-width="6">
+    <line x1="512" y1="120" x2="512" y2="200"/>
+    <line x1="512" y1="824" x2="512" y2="904"/>
+    <line x1="120" y1="512" x2="200" y2="512"/>
+    <line x1="824" y1="512" x2="904" y2="512"/>
+  </g>
+
+  <!-- skeleton "R": spine + rib bars, chartreuse -->
+  <g>
+    <!-- spine -->
+    <rect x="248" y="256" width="88" height="512" fill="#B8E62E"/>
+    <!-- bowl of the R -->
+    <path d="M 336 256 h 128 a 152 152 0 0 1 0 304 h -128 z" fill="none" stroke="#B8E62E" stroke-width="88"/>
+    <!-- leg -->
+    <rect x="560" y="560" width="240" height="88" fill="#B8E62E" transform="rotate(38 560 560)"/>
+    <!-- vermilion vertebra notch -->
+    <rect x="248" y="680" width="88" height="88" fill="#E84A27"/>
+  </g>
+
+  <!-- monospace tag strip -->
+  <rect x="336" y="768" width="352" height="8" fill="#2C2E29"/>
+</svg>
